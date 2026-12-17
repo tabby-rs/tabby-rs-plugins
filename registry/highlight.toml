@@ -1,0 +1,8 @@
+id = "highlight"
+repository = "https://github.com/tabby-rs/tabby-rs-plugins"
+
+[[versions]]
+version = "1.0.0"
+url = "https://github.com/tabby-rs/tabby-rs-plugins/releases/download/highlight-v1.0.0/highlight-1.0.0.tar.gz"
+sha256 = "6f331cf3ac751140525ef82f50e191574db4f9d8e2fb26f23ca21bd072cdfe53"
+size = 536677

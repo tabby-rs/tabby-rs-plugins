@@ -1,0 +1,8 @@
+id = "session-log"
+repository = "https://github.com/tabby-rs/tabby-rs-plugins"
+
+[[versions]]
+version = "1.0.0"
+url = "https://github.com/tabby-rs/tabby-rs-plugins/releases/download/session-log-v1.0.0/session-log-1.0.0.tar.gz"
+sha256 = "61fd67ce11316ffad92d70c7ac3d193a35d89698ac72e1c9b9cfcdfd4811ae64"
+size = 107473

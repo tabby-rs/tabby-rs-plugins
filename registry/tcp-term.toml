@@ -1,0 +1,8 @@
+id = "tcp-term"
+repository = "https://github.com/tabby-rs/tabby-rs-plugins"
+
+[[versions]]
+version = "1.0.0"
+url = "https://github.com/tabby-rs/tabby-rs-plugins/releases/download/tcp-term-v1.0.0/tcp-term-1.0.0.tar.gz"
+sha256 = "c134a9734ad7b1b92bc7cadb449321da14b11a60f54b93cd589ea35a574fce51"
+size = 79018
