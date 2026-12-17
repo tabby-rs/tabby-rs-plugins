@@ -4,10 +4,6 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
-    inputs:
-      tabby_rs_ref:
-        description: tabby-rs branch, tag or commit to build the plugins from
-        default: main
 
 permissions:
   contents: read
@@ -23,25 +19,16 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v7
-      # The plugins' sources and `cargo xtask plugin-index` are in tabby-rs; while it is private the
-      # checkout needs a token that can read it.
-      - uses: actions/checkout@v7
-        with:
-          repository: tabby-rs/tabby-rs
-          ref: ${{ inputs.tabby_rs_ref || 'main' }}
-          path: tabby-rs
-          token: ${{ secrets.TABBY_RS_TOKEN }}
       - uses: dtolnay/rust-toolchain@master
         with:
           toolchain: 1.95.0
-          targets: wasm32-wasip2
-      - uses: Swatinem/rust-cache@v2
-        with:
-          workspaces: tabby-rs -> target
+      - name: Install tabby-plugin
+        run: cargo install tabby-plugin-cli --version 1.0.0 --locked
+      # Downloads the packages the registry lists into site/ and signs index.json.
       - name: Build and sign the index
         env:
           TABBY_PLUGIN_INDEX_KEY: ${{ secrets.TABBY_PLUGIN_INDEX_KEY }}
-        run: scripts/build.sh tabby-rs
+        run: printf '%s\n' "$TABBY_PLUGIN_INDEX_KEY" | tabby-plugin registry index . --out site --key -
       - uses: actions/upload-pages-artifact@v4
         with:
           path: site

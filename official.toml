@@ -1,0 +1,2 @@
+# 索引中标为官方的插件（official = true），由维护者维护
+ids = ["highlight", "local-term", "quick-commands", "server-stats", "session-log", "tcp-term"]
