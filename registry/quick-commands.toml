@@ -1,0 +1,8 @@
+id = "quick-commands"
+repository = "https://github.com/tabby-rs/tabby-rs-plugins"
+
+[[versions]]
+version = "1.0.0"
+url = "https://github.com/tabby-rs/tabby-rs-plugins/releases/download/quick-commands-v1.0.0/quick-commands-1.0.0.tar.gz"
+sha256 = "0f6dbc9c291ffe952b11d670d375ff3f8cbd656abb93e19202dd79169520a396"
+size = 201931

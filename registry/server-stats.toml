@@ -1,0 +1,8 @@
+id = "server-stats"
+repository = "https://github.com/tabby-rs/tabby-rs-plugins"
+
+[[versions]]
+version = "1.0.0"
+url = "https://github.com/tabby-rs/tabby-rs-plugins/releases/download/server-stats-v1.0.0/server-stats-1.0.0.tar.gz"
+sha256 = "85a62ff6a1c0e508d707fd333f0c537c32b2a8dc6c99a052e480a6dc90b340af"
+size = 136528

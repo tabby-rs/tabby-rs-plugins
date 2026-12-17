@@ -1,0 +1,29 @@
+name: Check
+
+# Checks the registry changes of a pull request against its base branch; uses no secrets.
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: head
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.base_ref }}
+          path: base
+      - uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: 1.95.0
+      - name: Install tabby-plugin
+        run: cargo install tabby-plugin-cli --version 1.0.0 --locked
+      - name: Check the registry
+        shell: bash
+        run: tabby-plugin registry check head --base base | tee -a "$GITHUB_STEP_SUMMARY"
