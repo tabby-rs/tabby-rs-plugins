@@ -23,7 +23,7 @@ jobs:
         with:
           toolchain: 1.95.0
       - name: Install tabby-plugin
-        run: cargo install tabby-plugin-cli --version 1.0.0 --locked
+        run: cargo install tabby-plugin-cli --version 1.1.0 --locked
       - name: Check the registry
         shell: bash
         run: tabby-plugin registry check head --base base | tee -a "$GITHUB_STEP_SUMMARY"

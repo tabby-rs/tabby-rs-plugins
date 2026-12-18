@@ -25,7 +25,7 @@ tabby-rs-plugins/
 适用于插件作者。前置：插件源码在公开仓库中，已安装 `tabby-plugin`（与 PR 校验用的版本相同）：
 
 ```bash
-cargo install tabby-plugin-cli --version 1.0.0 --locked
+cargo install tabby-plugin-cli --version 1.1.0 --locked
 ```
 
 1. 提高 `plugin.toml` 的 `version`，打包并检查（打包见 SDK 文档 Packaging）：
